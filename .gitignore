@@ -1,0 +1,28 @@
+#* macOS junk files
+.DS_Store
+
+#* Python cache & compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+#* Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+#* Secrets & environment variables
+.env
+.env.*
+
+#* Runtime logs 
+logs/
+*.log
+
+
+#* IDE / Editor folders
+.vscode/
+.idea/
