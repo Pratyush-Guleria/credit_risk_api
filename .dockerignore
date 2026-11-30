@@ -1,0 +1,12 @@
+#* .dockerignore
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+**/.env
+.DS_Store
+logs/
+*.log
+tests/
