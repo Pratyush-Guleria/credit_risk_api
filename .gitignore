@@ -26,3 +26,6 @@ logs/
 #* IDE / Editor folders
 .vscode/
 .idea/
+
+#* Pytest cache
+.pytest_cache/
