@@ -12,3 +12,4 @@ logs/
 tests/
 training/
 .pytest_cache/
+README.md
