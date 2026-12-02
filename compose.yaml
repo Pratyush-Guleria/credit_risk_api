@@ -4,15 +4,8 @@ services:
   #* set up service name
   credit_risk_final_model_service:
 
-  #* set up context and dockerfile name
-    build:
-      dockerfile: Dockerfile
-      context: .
-
-      #* set up platforms (armd64 for windows and arm64 for mac)
-      platforms:
-        - linux/amd64
-        - linux/arm64
+    #* pull policy if the image is missing locally
+    pull_policy: missing
 
     #* set up image name 
     image: ghcr.io/pratyush-guleria/credit_risk_final_model:v1
