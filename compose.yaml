@@ -1,0 +1,44 @@
+#* set up services to build containers
+services:
+  
+  #* set up service name
+  credit_risk_final_model_service:
+
+  #* set up context and dockerfile name
+    build:
+      dockerfile: Dockerfile
+      context: .
+
+      #* set up platforms (armd64 for windows and arm64 for mac)
+      platforms:
+        - linux/amd64
+        - linux/arm64
+
+    #* set up image name 
+    image: ghcr.io/pratyush-guleria/credit_risk_final_model:v1
+
+
+    #* set up container name
+    container_name: credit_risk_final_model_container
+
+    #* container will not stop unless its stopped by command
+    restart: unless-stopped
+
+    #* set up port (host port : api port)
+    ports:
+      - "8000:8000"
+
+    #* set up named volumne
+    volumes:
+      - credit_risk_final_model_logs:/actual_dir/logs
+
+     #* set up health check 
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  credit_risk_final_model_logs:
