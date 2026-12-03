@@ -133,17 +133,6 @@ A successful health check returns:
 
 This confirms that the application is running and the trained model has been loaded.
 
----
-
-## 🖥️ Application Screenshots
-
-### Swagger UI – Interactive API Documentation
-
-![Swagger UI](docs/images/swagger-ui.png)
-
-### Prediction Endpoint
-
-![Prediction Endpoint](docs/images/prediction-result.png)
 
 ---
 
