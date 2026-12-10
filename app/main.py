@@ -1,10 +1,11 @@
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+import logging
+import os
 from pathlib import Path
+
 import joblib
 import pandas as pd
-import os
-import logging
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 
 #* set up logging system
 os.makedirs("logs", exist_ok=True)
@@ -80,12 +81,12 @@ def prediction(data: ModelInput):
         #* log successful prediction details to prediction.log
         logger.info(f"Input: {data.model_dump()} | Prediction: {pred_label} | Probability: {prob_pct}%")
 
-    except Exception as e:
+    except Exception as e: # noqa: BLE001
 
         #* log prediction error for debugging 
-        logger.error(f"Prediction failed :{str(e)}")
+        logger.error(f"Prediction failed :{e!s}")
 
-        raise HTTPException(status_code=500, detail=f"Prediction Failed: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Prediction Failed: {e!s}")
 
     #* return prediciton and defaulter percentage
     return {
