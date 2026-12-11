@@ -1,0 +1,45 @@
+#* set up workflow name
+name: API test CI
+
+#* workflow triggers on push and pull request
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+
+#* set up jobs
+jobs:
+
+  #* set job name
+  api_test_job:
+
+    #* workflow will run on ubuntu-latest
+    runs-on: ubuntu-latest
+
+    #* write steps
+    steps:
+      - name: Get the repo code
+        uses: actions/checkout@v5
+
+      - name: Set up python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Show python version 
+        run: python --version
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: lint check
+        run: ruff check .
+
+      - name: pytest for testing
+        run: python -m pytest -v
