@@ -36,4 +36,4 @@ def test_predict_invalid_input():
         "existing_loans" : -1
     }
     response = client.post("/predict", json=bad_payload)
-    assert response.status_code == 422
+    assert response.status_code == 99999999
