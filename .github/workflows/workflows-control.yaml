@@ -1,0 +1,104 @@
+#* set up workflow name
+name: workflow-control
+
+
+#* workflow triggers push and pull request
+on:
+  pull_request:
+    branches: [main]
+
+  push:
+    branches: [main]
+
+
+#* set up jobs 
+jobs:
+  
+  #* set job name ( 1st job )
+  code_check:
+
+    #* workflow will run on
+    runs-on: ubuntu-latest
+
+    #* expose version output to next jobs
+    outputs:
+      version: ${{ steps.version_id.outputs.my_custom_version }}
+
+    #* write steps
+    steps:
+      
+      - name: Publish version
+        id: version_id
+        run: echo "my_custom_version=3.12" >> "$GITHUB_OUTPUT"
+
+      - name: Get repo code
+        uses: actions/checkout@v5
+
+
+      - name: Set up python version
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Show python version
+        run: python3 --version
+
+
+      - name: Install all dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+
+      - name: ruff check test
+        run: ruff check .
+
+
+      - name: pytest check
+        run: python -m pytest -v
+
+
+  #* set up job name ( 2nd job )
+  build_report:
+
+    #* run only after code_check job succeed
+    needs: code_check
+
+    #* workflow will run on 
+    runs-on: ubuntu-latest
+
+    #* write steps
+    steps:
+
+      #* read version passed from code_check job
+      - run: echo "Custom version is ${{ needs.code_check.outputs.version }}"
+
+      - name: Show report
+        run: echo "✅ Build report is fine"
+
+      - name: Verify secret masking 
+        env:
+          SECRET: ${{ secrets.API_TOKEN }}
+        run: |
+          echo "Your token is set: $SECRET"
+  
+
+  #* set up job name ( 3rd job )
+  deploy:
+
+    #* run only after both code_check and build_report succeed
+    needs: [code_check, build_report]
+
+    #* run deploy stage only on push to main (skip on pull requests)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+
+    #* workflow will run on 
+    runs-on: ubuntu-latest
+
+
+    #* write steps
+    steps:
+      - name: Deploy job steps
+        run: echo "🤖 I am deploy job step"
