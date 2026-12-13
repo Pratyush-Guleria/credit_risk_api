@@ -19,6 +19,14 @@ jobs:
     #* workflow will run on ubuntu-latest
     runs-on: ubuntu-latest
 
+    #* set matrix (workflow will run on different python versions)
+    strategy:
+      
+      #* workflow will still run if different python version throw an error
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
     #* write steps
     steps:
       - name: Get the repo code
@@ -27,7 +35,11 @@ jobs:
       - name: Set up python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
 
       - name: Show python version 
         run: python --version
