@@ -46,4 +46,4 @@ USER i_am_non_root_user
 EXPOSE 8000
 
 #* run container
-CMD [ "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000" ]
+CMD [ "uvicorn", "app.main:wrong_app", "--host", "0.0.0.0", "--port", "8000" ]
