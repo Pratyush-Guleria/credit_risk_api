@@ -1,0 +1,120 @@
+#* set up workflow name
+name: Docker and Smoke test CI
+
+#* workflow will trigger on push and pull request
+on:
+
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "tests/**"
+      - "requirements*.txt"
+      - "Dockerfile"
+      - ".dockerignore"
+      - "compose.yaml"
+      - ".github/workflows/**"
+
+  pull_request:
+    branches: [main]
+
+#* set concurrency 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+#* set job
+jobs:
+  
+
+  #* job name ( 1st job )
+  test:
+    
+
+    #* test job will run on ubuntu-latest (linux)
+    runs-on: ubuntu-latest
+
+
+    #* write steps of test job
+    steps:
+
+
+      - name: Get repo code
+        uses: actions/checkout@v5
+
+
+      - name: Install python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path:
+            requirements*.txt
+
+
+      - name: Show python version
+        run: python3 --version
+
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+
+      - name: Lint check
+        run: ruff check .
+
+
+      - name: Pytest check
+        run: python -m pytest -v
+
+  #* job name ( 2nd job )
+  docker:
+    
+    #* run after test job succeed
+    needs: test
+
+
+    #* workflow will run on ubuntu-latest (linux)
+    runs-on: ubuntu-latest
+
+    #* write steps 
+    steps:
+
+
+      - name: Get repo code
+        uses: actions/checkout@v5
+
+
+      - name: Build image from Dockerfile
+        run: docker build -t credit_risk_api:${{ github.sha }} .
+
+      
+      - name: Start container
+        run: docker run -d --name api -p 8000:8000 credit_risk_api:${{ github.sha }}
+
+
+      - name: Wait until its healthy
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS http://localhost:8000/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "API did not become healthy in time"
+          exit 1
+
+
+      - name: Smoke test
+        run: |
+          curl -fsS -X POST http://localhost:8000/predict \
+            -H "Content-Type: application/json" \
+            -d '{"income": 50000, "credit_score": 600, "existing_loans": 2}'
+
+
+      - name: Show container logs (on failure)
+        if: failure()
+        run: docker logs api
