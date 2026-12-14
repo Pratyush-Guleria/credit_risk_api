@@ -42,7 +42,7 @@ COPY --chown=i_am_non_root_user:i_am_non_root_user . .
 #* switch to non root user (i_am_non_root_user)
 USER i_am_non_root_user
 
-#* set up container por
+#* set up container port
 EXPOSE 8000
 
 #* run container
