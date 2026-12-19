@@ -105,3 +105,4 @@ jobs:
         env:
           DRY_RUN: "1"
         run: bash scripts/deploy.sh "ghcr.io/pratyush-guleria/credit_risk_api:sha-${{ github.sha }}"
+        
