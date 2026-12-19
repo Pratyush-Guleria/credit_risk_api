@@ -86,7 +86,7 @@ jobs:
     
     #* job will run if test job succeed
     needs: test
-    
+
     #* run this job only when it pushed to main branch
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
@@ -104,4 +104,5 @@ jobs:
       - name: Deploy (dry run)
         env:
           DRY_RUN: "1"
-        run: bash scripts/deploy.sh "ghcr.io/pratyush-guleria/credit_risk_api:${{ github.sha }}"
+        run: bash scripts/deploy.sh "ghcr.io/pratyush-guleria/credit_risk_api:sha-${{ github.sha }}"
+        
