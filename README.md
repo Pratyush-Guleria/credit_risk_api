@@ -1,3 +1,5 @@
+[![Artifacts-Deploy](https://github.com/Pratyush-Guleria/credit_risk_api/actions/workflows/deploy.yaml/badge.svg?branch=main)](https://github.com/Pratyush-Guleria/credit_risk_api/actions/workflows/deploy.yaml)
+
 # 💳 Credit Risk Prediction API
 
 An end-to-end Machine Learning inference application built using **Python, Scikit-learn, FastAPI, and Docker**.
