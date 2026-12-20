@@ -61,7 +61,7 @@ jobs:
 
       
       - name: Train candidate model
-        run: python training/train_model.py --output candidate/
+        run: python training/train_model.py --data data/missing.csv --output candidate/
 
       
       - name: Compare with current model
