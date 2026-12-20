@@ -1,12 +1,11 @@
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import joblib
 import pandas as pd
 from sklearn.metrics import f1_score
-
 
 #* load data from holdout.csv
 test = pd.read_csv("data/holdout.csv")
@@ -40,7 +39,7 @@ print("DECISION:", "PROMOTE" if promote else "REJECT (not better by enough)")
 
 #* save metadata.json next to candidate/model.pkl
 git_sha = os.environ.get("GITHUB_SHA", "local-dev")
-now_utc = datetime.now(timezone.utc)
+now_utc = datetime.now(UTC)
 metadata = {
     "model_version": f"{now_utc.strftime('%Y-%m-%d')}-{git_sha[:7]}",
     "trained_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
