@@ -13,3 +13,6 @@ tests/
 training/
 .pytest_cache/
 README.md
+scripts/
+data/
+candidate/
