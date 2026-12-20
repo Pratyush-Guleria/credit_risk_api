@@ -27,7 +27,7 @@ f1_candidate = float(f1_score(y, candidate.predict(X), pos_label=1))
 
 
 #* promote candidate model only if it beats current by at least +0.01
-MARGIN = 0.01
+MARGIN = 0.50
 promote = f1_candidate >= f1_current + MARGIN
 
 
