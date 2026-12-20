@@ -29,3 +29,11 @@ logs/
 
 #* Pytest cache
 .pytest_cache/
+
+
+#* data folder
+data/
+
+
+#* candidate folder
+candidate/
