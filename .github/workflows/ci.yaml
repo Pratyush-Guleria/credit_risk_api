@@ -1,5 +1,5 @@
 #* set up workflow name
-name: Docker and Smoke test CI
+name: Test and Push
 
 #* workflow will trigger on push and pull request
 on:
@@ -181,6 +181,7 @@ jobs:
           tags: |
             type=sha,format=long
             type=ref,event=tag
+            type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build image and push to GHCR
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc        #* v7
